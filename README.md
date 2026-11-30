@@ -105,13 +105,13 @@ Semua endpoint API mengembalikan JSON.
 | Operasi | Method | Endpoint | Keterangan |
 |---|---|---|---|
 | Lihat semua produk | GET | `produk.php` | Tidak perlu login |
-| Lihat satu produk | GET | `produk.php?id=1` | Tidak perlu login |
+| Lihat satu produk | GET | `produk.php?id=7` | Tidak perlu login |
 | Tambah produk | POST | `produk.php` | Form-data atau JSON |
-| Ubah produk | PUT | `produk.php?id=1` | JSON |
-| Ubah produk dengan foto | POST | `produk.php?id=1&_method=PUT` | Form-data |
-| Hapus produk | DELETE | `produk.php?id=1` | - |
+| Ubah produk | PUT | `produk.php?id=7` | JSON |
+| Ubah produk dengan foto | POST | `produk.php?id=7&_method=PUT` | Form-data |
+| Hapus produk | DELETE | `produk.php?id=7` | Menghapus produk dengan ID 7 |
 
-Data produk terdiri dari `nama`, `kategori`, `ukuran`, `bahan`, `warna`, `harga`, `stok`, `deskripsi`, dan `foto` (opsional). Tambah, ubah, dan hapus memerlukan sesi login dengan role **admin** atau **staff**. Saat pengujian di Postman, gunakan cookie sesi yang diperoleh setelah login. Foto harus berformat JPG, PNG, atau WEBP, maksimal 2 MB.
+Data produk terdiri dari `nama`, `kategori`, `ukuran`, `bahan`, `warna`, `harga`, `stok`, `deskripsi`, dan `foto` (opsional). Contoh pengujian produk menggunakan ID `7`; pengujian DELETE akan menghapus produk tersebut dari database. Tambah, ubah, dan hapus memerlukan sesi login dengan role **admin** atau **staff**. Saat pengujian di Postman, gunakan cookie sesi yang diperoleh setelah login. Foto harus berformat JPG, PNG, atau WEBP, maksimal 2 MB.
 
 ### Screenshot pengujian Postman
 
@@ -119,6 +119,7 @@ Data produk terdiri dari `nama`, `kategori`, `ukuran`, `bahan`, `warna`, `harga`
 |---|---|
 | Login admin | ![Login admin](docs/postman/login_admin.png) |
 | Login customer | ![Login customer](docs/postman/login_cust.png) |
+| Logout | ![Logout](docs/postman/logout.png) |
 | Akses tanpa login | ![Uji akses tanpa login](docs/postman/no_login.png) |
 | Registrasi | ![Uji registrasi](docs/postman/register.png) |
 | GET data produk | ![GET data produk](docs/postman/get_dataProduk.png) |
