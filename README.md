@@ -98,7 +98,7 @@ Semua endpoint API mengembalikan JSON.
 |---|---|---|---|
 | Login | POST | `auth.php?aksi=login` | JSON: `email`, `password` |
 | Registrasi | POST | `auth.php?aksi=daftar` | JSON: `nama`, `email`, `password`, `konfirmasi` |
-| Keluar | POST | `auth.php?aksi=keluar` | - |
+| Logout (keluar dari akun) | POST | `auth.php?aksi=keluar` | Mengakhiri sesi login |
 
 ### Produk
 
