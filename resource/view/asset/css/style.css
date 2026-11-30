@@ -1,0 +1,305 @@
+/* ==========================================================
+   PiguraKu - style.css
+   Palet & font diambil dari desain Stitch "Calm Horizon"
+   ========================================================== */
+
+:root {
+  /* Palet biru langit */
+  --pk-primary:        #006591;  /* tombol & teks utama (kontras aman dengan teks putih) */
+  --pk-primary-hover:  #004c6e;
+  --pk-accent:         #0ea5e9;  /* aksen/ikon/garis, JANGAN untuk teks putih kecil */
+  --pk-sky-soft:       #e5eeff;
+  --pk-sky-softer:     #eff4ff;
+  --pk-surface:        #f8f9ff;  /* latar halaman */
+  --pk-card:           #ffffff;
+  --pk-text:           #0b1c30;
+  --pk-text-muted:     #3e4850;
+  --pk-border:         #bec8d2;
+  --pk-error:          #ba1a1a;
+  --pk-error-soft:     #ffdad6;
+
+  /* Bentuk */
+  --pk-radius:    0.75rem;
+  --pk-radius-lg: 1rem;
+  --pk-shadow:    0 8px 24px -8px rgba(0, 101, 145, 0.18);
+
+  /* Timpa variabel Bootstrap supaya warnanya ikut biru langit */
+  --bs-primary:        var(--pk-primary);
+  --bs-primary-rgb:    0, 101, 145;
+  --bs-body-bg:        var(--pk-surface);
+  --bs-body-color:     var(--pk-text);
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-border-color:   var(--pk-border);
+  --bs-link-color:     var(--pk-primary);
+  --bs-link-hover-color: var(--pk-primary-hover);
+}
+
+body {
+  background-color: var(--pk-surface);
+  color: var(--pk-text);
+  font-size: 0.9375rem;      /* 15px, nyaman dibaca */
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6,
+.pk-brand {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--pk-text);
+}
+
+/* ---------- Tombol ---------- */
+.btn { border-radius: var(--pk-radius); font-weight: 600; padding: .55rem 1.1rem; min-height: 44px; }
+
+.btn-primary {
+  --bs-btn-bg: var(--pk-primary);
+  --bs-btn-border-color: var(--pk-primary);
+  --bs-btn-hover-bg: var(--pk-primary-hover);
+  --bs-btn-hover-border-color: var(--pk-primary-hover);
+  --bs-btn-active-bg: var(--pk-primary-hover);
+  --bs-btn-active-border-color: var(--pk-primary-hover);
+  --bs-btn-focus-shadow-rgb: 14, 165, 233;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--pk-primary);
+  --bs-btn-border-color: var(--pk-primary);
+  --bs-btn-hover-bg: var(--pk-primary);
+  --bs-btn-hover-border-color: var(--pk-primary);
+  --bs-btn-active-bg: var(--pk-primary);
+  --bs-btn-focus-shadow-rgb: 14, 165, 233;
+}
+
+/* ---------- Form ---------- */
+.form-control, .form-select {
+  border-radius: var(--pk-radius);
+  border-color: var(--pk-border);
+  padding: .6rem .85rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--pk-accent);
+  box-shadow: 0 0 0 .25rem rgba(14, 165, 233, .25);
+}
+.form-label { font-weight: 600; font-size: .8125rem; }
+
+/* ---------- Kartu ---------- */
+.card {
+  border: 1px solid rgba(190, 200, 210, .6);
+  border-radius: var(--pk-radius-lg);
+  box-shadow: var(--pk-shadow);
+  background: var(--pk-card);
+}
+
+/* ---------- Navbar ---------- */
+.pk-navbar {
+  background: rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(190, 200, 210, .6);
+}
+.pk-brand { color: var(--pk-primary) !important; font-size: 1.25rem; display: inline-flex; align-items: center; gap: .4rem; }
+.pk-brand i { color: var(--pk-accent); }
+.pk-navbar .nav-link { color: var(--pk-text-muted); font-weight: 500; }
+.pk-navbar .nav-link:hover,
+.pk-navbar .nav-link.active { color: var(--pk-primary); }
+.pk-badge-admin {
+  background: var(--pk-sky-soft); color: var(--pk-primary);
+  font-size: .6875rem; font-weight: 600;
+  padding: .15rem .5rem; border-radius: 999px;
+}
+
+/* ---------- Footer ---------- */
+.pk-footer {
+  background: var(--pk-sky-softer);
+  border-top: 1px solid rgba(190, 200, 210, .7);
+  color: var(--pk-text-muted);
+}
+
+/* ---------- Pesan error (disembunyikan sampai JS menampilkannya) ---------- */
+.pk-error {
+  display: none;
+  background: var(--pk-error-soft);
+  color: #93000a;
+  border-radius: var(--pk-radius);
+  padding: .75rem 1rem;
+  font-size: .875rem;
+}
+.pk-error.tampil { display: block; }
+
+/* ---------- Aksesibilitas ---------- */
+:focus-visible { outline: 3px solid var(--pk-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+
+/* ---------- Halaman login / register: panel visual ---------- */
+.pk-auth-visual {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, #e6f3ff 0%, #d4e8fc 55%, #c4defc 100%);
+  color: var(--pk-text);
+}
+.pk-auth-visual p { color: var(--pk-text-muted); }
+
+/* bingkai pigura sederhana dari CSS */
+.pk-frame-mock {
+  align-self: center;
+  width: 190px; height: 240px;
+  padding: 14px;
+  background: var(--pk-card);
+  border-radius: var(--pk-radius);
+  box-shadow: 0 20px 40px -14px rgba(0, 101, 145, .35);
+  transform: rotate(-2deg);
+}
+.pk-frame-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pk-sky-softer);
+  border: 8px solid var(--pk-sky-soft);
+  border-radius: .4rem;
+  color: var(--pk-accent);
+  font-size: 3rem;
+}
+
+/* ---------- Pesan sukses (mis. setelah mendaftar) ---------- */
+.pk-sukses {
+  background: #d9f3e4;
+  color: #0f5132;
+  border-radius: var(--pk-radius);
+  padding: .75rem 1rem;
+  font-size: .875rem;
+}
+
+
+/* ---------- Mode ringkas (pk-compact) ----------
+   Hanya aktif di layar >= 768px supaya di HP tombol & kolom tetap besar
+   dan mudah disentuh. Cukup tambahkan class "pk-compact" pada pembungkus form. */
+@media (min-width: 768px) {
+  .pk-compact { font-size: .875rem; line-height: 1.45; }
+  .pk-compact h1 { font-size: 1.35rem; }
+  .pk-compact .form-label { font-size: .75rem; margin-bottom: .2rem; }
+  .pk-compact .form-control { padding: .4rem .7rem; font-size: .875rem; }
+  .pk-compact .btn { padding: .4rem 1rem; min-height: 40px; font-size: .875rem; }
+  .pk-compact .invalid-feedback { font-size: .75rem; }
+  .pk-compact .pk-error,
+  .pk-compact .pk-sukses { padding: .5rem .75rem; font-size: .8125rem; }
+}
+
+
+/* ==========================================================
+   Dashboard produk
+   ========================================================== */
+
+/* Kartu ringkasan */
+.pk-stat-angka { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
+.pk-stat-ikon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--pk-radius);
+  background: var(--pk-sky-soft); color: var(--pk-primary);
+  font-size: 1.25rem;
+}
+.pk-stat-kuning { background: #fff1cc; color: #7a4b00; }
+.pk-stat-merah  { background: var(--pk-error-soft); color: #93000a; }
+
+/* Tabel */
+.pk-thead th {
+  background: var(--pk-sky-softer);
+  color: var(--pk-text-muted);
+  font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  border-bottom: 1px solid var(--pk-border);
+  padding: .75rem 1rem;
+}
+.table > tbody > tr > td { padding: .75rem 1rem; }
+
+.pk-thumb {
+  width: 48px; height: 48px; flex-shrink: 0;
+  object-fit: cover;
+  border-radius: .5rem;
+  border: 1px solid var(--pk-border);
+  background: var(--pk-sky-softer);
+}
+.pk-thumb-kosong { display: inline-flex; align-items: center; justify-content: center; color: var(--pk-accent); font-size: 1.25rem; }
+
+/* Badge */
+.pk-badge-kategori { background: var(--pk-sky-soft); color: var(--pk-primary); font-weight: 600; }
+.pk-stok-aman      { background: #d9f3e4; color: #0f5132; font-weight: 600; }
+.pk-stok-menipis   { background: #fff1cc; color: #7a4b00; font-weight: 600; }
+.pk-stok-habis     { background: var(--pk-error-soft); color: #93000a; font-weight: 600; }
+
+/* Keadaan kosong & dialog hapus */
+.pk-kosong-ikon { font-size: 2.5rem; color: var(--pk-accent); }
+.pk-hapus-ikon {
+  width: 56px; height: 56px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--pk-error-soft); color: var(--pk-error);
+  font-size: 1.5rem;
+}
+
+/* Pratinjau foto di form */
+.pk-pratinjau { max-height: 140px; max-width: 100%; border-radius: var(--pk-radius); border: 1px solid var(--pk-border); }
+
+/* Modal ikut bergaya PiguraKu */
+.modal-content { border-radius: var(--pk-radius-lg); border: 0; }
+.btn-danger { --bs-btn-bg: #ba1a1a; --bs-btn-border-color: #ba1a1a; --bs-btn-hover-bg: #93000a; --bs-btn-hover-border-color: #93000a; }
+.btn-outline-danger { --bs-btn-color: #ba1a1a; --bs-btn-border-color: #ba1a1a; --bs-btn-hover-bg: #ba1a1a; --bs-btn-hover-border-color: #ba1a1a; }
+
+
+/* ==========================================================
+   Halaman publik: beranda & detail
+   ========================================================== */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+section[id] { scroll-margin-top: 72px; }     /* supaya judul tidak tertutup navbar saat lompat ke #bagian */
+
+/* Hero */
+.pk-hero { background: linear-gradient(135deg, #e6f3ff 0%, #d4e8fc 55%, #c4defc 100%); }
+.pk-hero h1 { font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.15; }
+.pk-frame-besar { width: 230px; height: 290px; }
+.pk-frame-besar .pk-frame-inner { font-size: 4rem; }
+
+/* Bagian berlatar lembut */
+.pk-seksi-terang { background: var(--pk-sky-softer); }
+
+/* Chip filter kategori */
+.pk-chip {
+  display: inline-block;
+  padding: .35rem .9rem;
+  border: 1px solid var(--pk-border);
+  border-radius: 999px;
+  background: var(--pk-card);
+  color: var(--pk-text-muted);
+  font-size: .8125rem; font-weight: 600;
+  text-decoration: none;
+}
+.pk-chip:hover { border-color: var(--pk-accent); color: var(--pk-primary); }
+.pk-chip.aktif { background: var(--pk-primary); border-color: var(--pk-primary); color: #fff; }
+
+/* Kartu produk */
+.pk-kartu-produk { transition: transform .15s ease, box-shadow .15s ease; }
+.pk-kartu-produk:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -12px rgba(0, 101, 145, .3); }
+
+.pk-gambar-produk { aspect-ratio: 4 / 3; background: var(--pk-sky-softer); overflow: hidden; }
+.pk-gambar-produk img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-gambar-kosong { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--pk-accent); font-size: 2.5rem; }
+.pk-gambar-detail { aspect-ratio: 1 / 1; }
+.pk-harga { color: var(--pk-primary); }
+
+/* Langkah pemesanan */
+.pk-langkah-no {
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: var(--pk-primary); color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+}
+
+.pk-ikon-kontak { color: var(--pk-accent); }
+
+/* Spesifikasi di halaman detail */
+.pk-spesifikasi dt { color: var(--pk-text-muted); font-weight: 500; }
+.pk-spesifikasi dd { margin-bottom: .5rem; font-weight: 500; }
+.breadcrumb { --bs-breadcrumb-divider-color: var(--pk-border); font-size: .8125rem; }

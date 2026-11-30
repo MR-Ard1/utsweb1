@@ -1,0 +1,2 @@
+resource/backend/uploads/*
+!resource/backend/uploads/.gitkeep
